@@ -31,4 +31,6 @@ Later: sound, scores, a mobile layout.
 No real customer data in this repo: no network geometry, figures, names or IDs. Every number shown is pretend and labelled that way.
 
 ## State
-The first version of the page (features 1 to 4, maybe more) lands as `dads-job.html`, once its real figures have been swapped for pretend ones. Open it in a browser, run `#test`, and carry on from the ranked list.
+Shipped: `dads-job.html` (about 27 KB) with ranked features 1 to 6: storm scene with pump switch and tap-to-learn, speed-up lab with race, payoff card, pretend numbers strip and map, extra tank, quiz. Every figure is pretend round numbers. `#test` runs `selftest()` and writes PASS or FAIL into `<pre id=t>`.
+Left: the file is over the 25 KB target; sound, scores and a mobile layout check are on the later list.
+Caution: the repaint flag and the quiz array once shared the name `Q`; keep global names distinct.

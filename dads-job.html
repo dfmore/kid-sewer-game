@@ -79,7 +79,7 @@ svg{width:100%;height:auto;display:block}
 
 <section><h2>3. A big town's drains</h2>
 <p>Dad works on computer copies of real towns' pipes under the ground. Here is how big a big one can be (pretend numbers):</p>
-<div class=strip><div data-k=m tabindex=0 role=button><b>4,000</b>manhole lids in the road</div><div data-k=p tabindex=0 role=button><b>3,988</b>pipes under the ground</div><div><b>160 km</b>of pipe</div><div data-k=t tabindex=0 role=button><b>6</b>water tanks</div><div data-k=u tabindex=0 role=button><b>19</b>pumps, in 10 places</div><div data-k=s tabindex=0 role=button><b>8</b>spill doors</div><div data-k=o tabindex=0 role=button><b>16</b>places where water flows out</div><div><b>1,500</b>football pitches of land (1,070 hectares)</div></div>
+<div class=strip><div data-k=m tabindex=0 role=button><b>4,000</b>manhole lids in the road</div><div data-k=p tabindex=0 role=button><b>4,000</b>pipes under the ground</div><div><b>150 km</b>of pipe</div><div data-k=t tabindex=0 role=button><b>5</b>water tanks</div><div data-k=u tabindex=0 role=button><b>20</b>pumps, in 10 places</div><div data-k=s tabindex=0 role=button><b>10</b>spill doors</div><div data-k=o tabindex=0 role=button><b>16</b>places where water flows out</div><div><b>1,400</b>football pitches of land (1,000 hectares)</div></div>
 <p><b>Pretend map, pretend numbers.</b> <span id=mi>Tap a number above to find it on the map.</span></p><p id=lg>🛢️ tank · ⚙️ pump place · 🚪 spill door · 🌊 outfall · 🏭 outfall at the factory · dots are manholes, lines are pipes</p>
 <canvas id=mp role=img aria-label="Pretend map of pipes, manholes, tanks, pumps, spill doors and outfalls. Drag to move, pinch to zoom."></canvas>
 <div class=row><button id=zi aria-label="Zoom in">+</button><button id=zo aria-label="Zoom out">−</button><button id=zr>Reset map</button></div></section>
@@ -140,12 +140,12 @@ var V=4016,X=new Float32Array(V),Y=new Float32Array(V),PA=new Int32Array(V),SZ=n
    a=p==k?r()*6.283:Math.atan2(Y[p]-Y[k],X[p]-X[k]);if(Math.hypot(X[p]-X[k],Y[p]-Y[k])>R)a+=3.14;a+=(r()-.5)*1.6;
    X[c]=X[p]+Math.cos(a)*(2.5+r()*3);Y[c]=Y[p]+Math.sin(a)*(2.5+r()*3);PA[c]=p;L.push(c++)}}
  for(i=V-1;i>=16;i--)SZ[PA[i]]+=SZ[i];
- for(i=16;i<V-12;i++)B[SZ[i]<6?0:SZ[i]<40?1:2].push(i);
+ for(i=16;i<V;i++)B[SZ[i]<6?0:SZ[i]<40?1:2].push(i);
  for(i=0;i<V;i++){BX[0]=Math.min(BX[0],X[i]);BX[1]=Math.max(BX[1],X[i]);BX[2]=Math.min(BX[2],Y[i]);BX[3]=Math.max(BX[3],Y[i])}
  function pick(){var i;do{i=16+(r()*4000|0)}while(u[i]);return u[i]=i}
  for(i=0;i<16;i++)ICO.o.push(i);
- [['t',6],['u',10],['s',8]].forEach(function(g){for(i=0;i<g[1];i++)ICO[g[0]].push(pick())});
- for(i=0;i<10;i++)PN.push(i?2:1)})();
+ [['t',5],['u',10],['s',10]].forEach(function(g){for(i=0;i<g[1];i++)ICO[g[0]].push(pick())});
+ for(i=0;i<10;i++)PN.push(2)})();
 GEN=performance.now()-GEN;
 var cv=$('mp'),cx=cv.getContext('2d'),W,H,Z,Z0,OX,OY,SEL='',QF=0,PT={},dp=Math.min(2,window.devicePixelRatio||1),TL=document.querySelectorAll('.strip [data-k]');
 function inv(){if(!QF){QF=1;requestAnimationFrame(paint)}}
