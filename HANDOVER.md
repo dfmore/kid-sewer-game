@@ -13,7 +13,9 @@ A single-page browser game that shows a child (about 7 to 12) what a sewer model
 4. Proposed next: Build the computer copy. The child drops houses, pipes, a tank and a pump onto a small grid, and the page shows the nodes-and-links diagram a model is made of.
 5. Proposed next: Pick the fix on a budget. Compare fixes (bigger pipe, tank, pump) with a pretend cost, and choose which storm to protect against.
 
-Later: sound, scores, a mobile layout.
+Must hold (owner): the game is played on a phone. Someone taps a link in WhatsApp, it opens in Chrome or Safari, and they play. Built and checked at 360, 375 and 430 px wide: no sideways scroll, every tap target at least 44 px, drawing text at least 11 px on screen, touch only, the storm picture pinned at the top while the controls scroll, one self-contained file. Keep these when changing the page. The page needs a web address to be opened from a link; hosting it is the owner's decision.
+
+Later: sound, scores.
 
 ## Technical approach
 - Hand-drawn inline SVG only. No real network geometry. One HTML file, under 25 KB, no libraries, fonts, images or URLs.
@@ -28,6 +30,6 @@ Later: sound, scores, a mobile layout.
 No real customer data in this repo: no network geometry, figures, names or IDs. Every number shown is pretend and labelled that way.
 
 ## State
-Shipped: `dads-job.html` (about 52 KB, over the old 25 KB target because the pictures are saved in the HTML): section 1 with a proper water cleaning works (small building, three round open tanks with turning arms, clean pipe to the river; the pump keeps its own pole and bolt), section 2 (storm test) and section 3 (one town's drains). Played in a real browser over http: rain, pump, extra tank, tap labels, storm test and map taps all work.
-Left: sections 4 and 5 above; drop the 25 KB target or slim the saved drawings; sound, scores and a mobile layout check.
+Shipped: `dads-job.html` (about 52 KB, over the old 25 KB target because the pictures are saved in the HTML): section 1 with a proper water cleaning works (small building, three round open tanks with turning arms, clean pipe to the river; the pump keeps its own pole and bolt), section 2 (storm test) and section 3 (one town's drains). Played in a real browser over http, on desktop and at a 375 px phone width: rain, pump, extra tank, tap labels, storm test and map taps all work.
+Left: sections 4 and 5 above; sound and scores; drop the 25 KB target or slim the saved drawings.
 Caution: preview panes show a static copy, so run `#test` in a real browser too.
