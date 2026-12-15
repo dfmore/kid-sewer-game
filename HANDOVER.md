@@ -20,6 +20,7 @@ Later: sound, scores, a mobile layout.
 - Scene: CSS `stroke-dashoffset` flow and one `requestAnimationFrame` loop (`tick`, `draw`).
 - Section 2: `net(storm, pipeSizes)` returns per-manhole flow, pipe capacity and flood. Steady peak flows, pretend units. Tuned so the heavy storm floods manhole 3, fixing pipe 3 moves the flood to manhole 4, fixing both clears it, and the monster storm still floods.
 - Section 3: `ND` holds the pipe tree (each node has a downstream parent, so every pipe reaches the works). `nwBuild()` draws it; pipe width grows with the number of pipes upstream. Test checks 100 to 300 pipes, connectivity, icon counts, thicker downstream and tap highlight.
+- No-script fallback: section 1 is plain SVG, and the pictures in sections 2 and 3 are saved copies written into the HTML between `<!--bake:...-->` markers. A banner says to open the file in a browser. Controls carry class `jo` and are hidden until scripts run. After changing the network or pipe-line drawing code, run `node tools/bake.js`; `#test` fails with a clear message if the saved copies are stale.
 - Self-test: `#test` in the URL runs `selftest()` (scene, pump switch, works arms, section 2 maths and clicks) and writes `PASS` or `FAIL: reason` into `<pre id="t">`.
 - Keep global names in the script distinct.
 
@@ -27,6 +28,6 @@ Later: sound, scores, a mobile layout.
 No real customer data in this repo: no network geometry, figures, names or IDs. Every number shown is pretend and labelled that way.
 
 ## State
-Shipped: `dads-job.html` (about 29.5 KB, over the 25 KB target): section 1 with the redrawn works, section 2 (storm test) and section 3 (one town's drains) built from scratch. The speed-up lab, payoff card, numbers strip, map and quiz are deleted (still in git history).
-Left: sections 4 and 5 above; trim the file under 25 KB (the network code is the biggest piece); sound, scores and a mobile layout check.
+Shipped: `dads-job.html` (about 52 KB, over the old 25 KB target because the pictures are saved in the HTML): section 1 with a proper water cleaning works (small building, three round open tanks with turning arms, clean pipe to the river; the pump keeps its own pole and bolt), section 2 (storm test) and section 3 (one town's drains). Played in a real browser over http: rain, pump, extra tank, tap labels, storm test and map taps all work.
+Left: sections 4 and 5 above; drop the 25 KB target or slim the saved drawings; sound, scores and a mobile layout check.
 Caution: preview panes show a static copy, so run `#test` in a real browser too.
