@@ -9,8 +9,9 @@ A single-page browser game that shows a child (about 7 to 12) what a sewer model
 ## Sections, ranked
 1. Storm scene (built): rain slider, animated flow, filling tank, spill counter, pump switch, extra tank, tap-to-learn labels.
 2. Test a storm on the computer copy (built): four manholes in a row. Pick a storm (light, heavy, monster) and run the test. Pipes turn green, yellow or red and a manhole floods. Change pipe sizes and test again. Fixing one pipe can move the flood downstream, and the monster storm floods whatever you do.
-3. Proposed next: Build the computer copy. The child drops houses, pipes, a tank and a pump onto a small grid, and the page shows the nodes-and-links diagram a model is made of.
-4. Proposed next: Pick the fix on a budget. Compare fixes (bigger pipe, tank, pump) with a pretend cost, and choose which storm to protect against.
+3. One town's drains (built): one connected pretend network, a tree of 134 pipes. A trunk sewer runs down a valley to the water cleaning works beside a river, branch sewers join it and get thinner upstream, with 3 tanks on the trunk, 3 pump stations in low spots, 4 spill doors with short spill pipes, and 1 outfall. Flow arrows and animated dashes show the direction. Tap a button or the map to highlight a kind of part. Hand-placed trunk and branch lines, deterministic twigs, structure only, no real geometry.
+4. Proposed next: Build the computer copy. The child drops houses, pipes, a tank and a pump onto a small grid, and the page shows the nodes-and-links diagram a model is made of.
+5. Proposed next: Pick the fix on a budget. Compare fixes (bigger pipe, tank, pump) with a pretend cost, and choose which storm to protect against.
 
 Later: sound, scores, a mobile layout.
 
@@ -18,6 +19,7 @@ Later: sound, scores, a mobile layout.
 - Hand-drawn inline SVG only. No real network geometry. One HTML file, under 25 KB, no libraries, fonts, images or URLs.
 - Scene: CSS `stroke-dashoffset` flow and one `requestAnimationFrame` loop (`tick`, `draw`).
 - Section 2: `net(storm, pipeSizes)` returns per-manhole flow, pipe capacity and flood. Steady peak flows, pretend units. Tuned so the heavy storm floods manhole 3, fixing pipe 3 moves the flood to manhole 4, fixing both clears it, and the monster storm still floods.
+- Section 3: `ND` holds the pipe tree (each node has a downstream parent, so every pipe reaches the works). `nwBuild()` draws it; pipe width grows with the number of pipes upstream. Test checks 100 to 300 pipes, connectivity, icon counts, thicker downstream and tap highlight.
 - Self-test: `#test` in the URL runs `selftest()` (scene, pump switch, works arms, section 2 maths and clicks) and writes `PASS` or `FAIL: reason` into `<pre id="t">`.
 - Keep global names in the script distinct.
 
@@ -25,6 +27,6 @@ Later: sound, scores, a mobile layout.
 No real customer data in this repo: no network geometry, figures, names or IDs. Every number shown is pretend and labelled that way.
 
 ## State
-Shipped: `dads-job.html` (about 21 KB): section 1 with the redrawn works, and section 2 built from scratch. The speed-up lab, payoff card, numbers strip, map and quiz are deleted (still in git history).
-Left: sections 3 and 4 above; sound, scores and a mobile layout check.
+Shipped: `dads-job.html` (about 29.5 KB, over the 25 KB target): section 1 with the redrawn works, section 2 (storm test) and section 3 (one town's drains) built from scratch. The speed-up lab, payoff card, numbers strip, map and quiz are deleted (still in git history).
+Left: sections 4 and 5 above; trim the file under 25 KB (the network code is the biggest piece); sound, scores and a mobile layout check.
 Caution: preview panes show a static copy, so run `#test` in a real browser too.
