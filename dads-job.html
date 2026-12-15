@@ -37,7 +37,7 @@ svg{width:100%;height:auto;display:block}
 </style>
 <body><main>
 <h1>What my dad does</h1>
-<p>Make a storm. Watch the water. Then find out how dad makes a computer much faster. <span class=tag>Everything drawn here is pretend</span></p>
+<p>Make a storm. Watch the water. Then find out what a sewer modeller does: build a computer copy of the pipes and test storms on it. <span class=tag>Everything drawn here is pretend</span></p>
 
 <section><h2>1. Make a storm over Puddlewick</h2>
 <svg id=sc viewBox="0 0 700 330" role=img aria-label="Houses, pipes, a water tank, a pump, a water cleaning factory and a river with a fish">
@@ -68,17 +68,19 @@ svg{width:100%;height:auto;display:block}
 <div class=row><button id=xt>Dig an extra tank</button><span>Try rain 9 first: the tank overflows and the fish are sad. Then dig an extra tank and try again.</span></div>
 </section>
 
-<section><h2>2. The speed-up lab</h2>
-<p>Dad's team tests storms on a computer, years before they happen. But the computer is slow! It walks through the storm one step at a time and looks at the water at every step. <b>Tiny steps</b> look very often. <b>Giant steps</b> jump far ahead, so they can miss things. This pretend storm has one short, very heavy burst of rain. Press Race and see which way works best.</p>
-<svg id=ch viewBox="0 0 700 120" role=img aria-label="The storm: rain over two hours, with one sharp burst"><rect width=700 height=120 fill="#eaf2ff" /><path id=cp fill="none" stroke="#2f7fd0" stroke-width=3 /><g id=dots></g></svg>
-<p style="font-size:14px">The blue line is how hard it rains over two hours (pretend). After the race, dots show where the computer looked.</p>
-<div id=lab></div>
-<div class=row><button id=race>Race!</button><span id=tr></span></div>
-<div id=pay class="card pay" hidden><b>Dad's job: a ten-year test went from days to about a day.</b> The computer got about 10 times faster, and the answer stayed the same. <span class=tag>Pretend round numbers</span></div>
+<section><h2>2. The what-if lab</h2>
+<p>A sewer modeller builds a <b>computer copy</b> of the pipes. Then they test storms on the copy <i>before</i> they happen, find where it floods or spills, and try fixes. Pick a storm and a fix, then test it.</p>
+<svg id=ch viewBox="0 0 700 120" role=img aria-label="Rain over two hours, and how full the tank gets"><rect width=700 height=120 fill="#eaf2ff" /><path id=cp fill="none" stroke="#2f7fd0" stroke-width=3 /><path id=lp fill="none" stroke="#8a5a2b" stroke-width=3 /><path id=cl2 fill="none" stroke="#c62828" stroke-width=2 stroke-dasharray="6 5" /></svg>
+<p style="font-size:14px">Blue line: how hard it rains over two hours (pretend). Brown line: how full the tank gets. Red dashes: the tank is full, so it spills.</p>
+<div class=row id=sk><b>Storm:</b></div>
+<div class=row><label><input type=checkbox id=fx1> Extra tank</label> <label><input type=checkbox id=fx2> Bigger pump</label></div>
+<div class=row><button id=race>Test it on the computer copy</button></div>
+<div id=lab class=card>Pick a storm, then press the test button.</div>
+<p id=tr></p>
 </section>
 
 <section><h2>3. A big town's drains</h2>
-<p>Dad works on computer copies of real towns' pipes under the ground. Here is how big a big one can be (pretend numbers):</p>
+<p>A modeller builds computer copies of towns' pipes under the ground. Here is how big a big one can be (pretend numbers):</p>
 <div class=strip><div data-k=m tabindex=0 role=button><b>4,000</b>manhole lids in the road</div><div data-k=p tabindex=0 role=button><b>4,000</b>pipes under the ground</div><div><b>150 km</b>of pipe</div><div data-k=t tabindex=0 role=button><b>5</b>water tanks</div><div data-k=u tabindex=0 role=button><b>20</b>pumps, in 10 places</div><div data-k=s tabindex=0 role=button><b>10</b>spill doors</div><div data-k=o tabindex=0 role=button><b>16</b>places where water flows out</div><div><b>1,400</b>football pitches of land (1,000 hectares)</div></div>
 <p><b>Pretend map, pretend numbers.</b> <span id=mi>Tap a number above to find it on the map.</span></p><p id=lg>🛢️ tank · ⚙️ pump place · 🚪 spill door · 🌊 outfall · 🏭 outfall at the factory · dots are manholes, lines are pipes</p>
 <canvas id=mp role=img aria-label="Pretend map of pipes, manholes, tanks, pumps, spill doors and outfalls. Drag to move, pinch to zoom."></canvas>
@@ -111,25 +113,26 @@ $('go').onclick=function(){storm();draw()};$('rs').onclick=function(){reset();dr
 $('xt').onclick=function(){if(S.st>0||S.L>0)return;S.x2=!S.x2;$('t2').setAttribute('opacity',S.x2?1:0);$('xt').textContent=S.x2?'Fill the extra tank back in':'Dig an extra tank';draw()};
 Array.prototype.forEach.call(document.querySelectorAll('#sc [data-n]'),function(n){var b=document.createElement('button');b.textContent=n.getAttribute('data-n');b.onclick=function(){$('ex').textContent=n.getAttribute('data-e')};$('tp').appendChild(b)});
 $('sc').onclick=function(e){var n=e.target.closest('[data-e]');if(n)$('ex').textContent=n.getAttribute('data-e')};
-/* lab: one bucket, stepped three ways */
-var T=120,P=6,CP=140;
-function q(t){return 1+14*Math.exp(-.5*Math.pow((t-52)/14,2))+70*Math.exp(-.5*Math.pow((t-67)/1.8,2))}
-function run(k){var t=0,V=0,s=0,n=0,ts=[],d;while(t<T){d=k=='tiny'?.05:k=='giant'?20:(q(t)>3||q(t+8)>3)?.5:10;ts.push(t);
- V=Math.max(0,V+(q(t)-P)*d);if(V>CP){s+=V-CP;V=CP}t+=d;n++}return{sp:s,n:n,ts:ts}}
-var K=[['tiny','Tiny steps','Looks at the storm again and again. Slow, but gets it right.'],['giant','Giant steps','Jumps far between looks. Super fast, but it can jump right over the heavy burst.'],['smart','Clever steps','Tiny steps while it pours, giant steps while it is dry. Fast and right.']],RS={},RC=null;
-K.forEach(function(k){RS[k[0]]=run(k[0])});var R=RS.tiny;
-$('lab').innerHTML=K.map(function(k){return '<div class=card><b>'+k[1]+'</b> <span>'+k[2]+'</span><div class=bar><i id=b_'+k[0]+'></i></div><div class=res id=x_'+k[0]+'>waiting...</div></div>'}).join('');
-(function(){var p='';for(var t=0;t<=T;t+=.5)p+=(t?'L':'M')+(10+t*5.67).toFixed(1)+' '+(112-q(t)*1.4).toFixed(1);$('cp').setAttribute('d',p)})();
-var WAIT=.004;
-function showRes(k){var a=RS[k],ok=Math.abs(a.sp-R.sp)/R.sp<=.02,e=$('x_'+k);
- e.innerHTML=a.n+' steps. Spill: <b>'+Math.round(a.sp)+'</b> buckets '+(ok?'<b class=ok>✓ right answer</b>':'<b class=no>✗ wrong! The true answer is '+Math.round(R.sp)+'</b>');
- if(a.n<=200&&!e.dataset.d){e.dataset.d=1;$('dots').innerHTML+=a.ts.map(function(t){return '<circle cx='+(10+t*5.67).toFixed(1)+' cy='+(112-q(t)*1.4).toFixed(1)+' r=4 fill='+(ok?'#1a8f4d':'#c62828')+' />'}).join('')}}
-function fin(){K.forEach(function(k){$('b_'+k[0]).style.width='100%';showRes(k[0])});RC=null;$('race').disabled=false;$('pay').hidden=false;$('tr').textContent='Clever steps win: far fewer steps than tiny steps, and still right!'}
-$('race').onclick=function(){if(RC)return;$('race').disabled=true;$('dots').innerHTML='';K.forEach(function(k){$('b_'+k[0]).style.width='0';$('x_'+k[0]).textContent='working...';delete $('x_'+k[0]).dataset.d});$('tr').textContent='';RC={t0:performance.now(),done:{}}};
-var last=0;function loop(now){var d=Math.min(1,(now-last)/1000||0);last=now;tick(d*SPEED);draw();
- if(RC){var el=(now-RC.t0)/1000,all=true;K.forEach(function(k){var f=Math.min(1,el/(RS[k[0]].n*WAIT));$('b_'+k[0]).style.width=f*100+'%';if(f>=1){if(!RC.done[k[0]]){RC.done[k[0]]=1;showRes(k[0])}}else all=false});if(all)fin()}
- requestAnimationFrame(loop)}
-draw();requestAnimationFrame(loop);
+/* lab: a what-if test on a computer copy (one bucket model) */
+var T=120,P0=6,KS=[['Light storm',.3],['Heavy storm',.5],['Monster storm',1]],SK=1,LC=null;
+function q(t,k){return 1+k*(14*Math.exp(-.5*Math.pow((t-52)/14,2))+70*Math.exp(-.5*Math.pow((t-67)/1.8,2)))}
+function lrun(k,C,p){var t=0,V=0,s=0,pk=0,n=0,lv=[];while(t<T){V=Math.max(0,V+(q(t,k)-p)*.05);if(V>C){s+=V-C;V=C}pk=Math.max(pk,V);if(n++%10==0)lv.push([t,V]);t+=.05}return{sp:s,pk:pk,lv:lv}}
+function fixes(){return{C:$('fx1').checked?240:140,p:$('fx2').checked?10:P0}}
+function chart(k,r,C){var a='',b='',x=function(t){return(10+t*5.67).toFixed(1)};
+ for(var t=0;t<=T;t+=.5)a+=(t?'L':'M')+x(t)+' '+(112-q(t,k)*1.1).toFixed(1);$('cp').setAttribute('d',a);
+ b=r?r.lv.map(function(v,i){return(i?'L':'M')+x(v[0])+' '+(112-v[1]*.4).toFixed(1)}).join(''):'';$('lp').setAttribute('d',b);
+ $('cl2').setAttribute('d',r?'M10 '+(112-C*.4).toFixed(1)+'H'+x(T):'')}
+function clearLab(){$('lab').textContent='Pick a storm, then press the test button.';$('tr').textContent='';chart(KS[SK][1],null,0)}
+KS.forEach(function(s,i){var b=document.createElement('button');b.id='st'+i;b.textContent=s[0];b.setAttribute('aria-pressed',i==SK);
+ b.onclick=function(){SK=i;KS.forEach(function(_,j){$('st'+j).setAttribute('aria-pressed',j==i);$('st'+j).style.outline=j==i?'4px solid #1d4e89':'none'});clearLab()};$('sk').appendChild(b)});
+$('st'+SK).style.outline='4px solid #1d4e89';
+$('fx1').onchange=$('fx2').onchange=clearLab;
+function fin(){var f=fixes(),k=KS[SK][1],r=lrun(k,f.C,f.p),base=lrun(k,140,P0),on=$('fx1').checked||$('fx2').checked;chart(k,r,f.C);
+ $('lab').innerHTML=(r.sp>1?'<b class=no>Spills '+Math.round(r.sp)+' buckets into the river.</b> The fish are sad. ':'<b class=ok>No spill.</b> The fish are happy. ')+'The tank got '+Math.round(100*r.pk/f.C)+'% full.'+(on&&base.sp>1?' Without your fixes it would spill '+Math.round(base.sp)+' buckets.':'');
+ $('tr').textContent=r.sp<=1?(on&&base.sp>1?'Your fix worked! This is what a modeller looks for.':'This storm is no problem for the pipes.'):(on?'Better, but it still spills. A modeller would try more fixes, or decide how big a storm to protect against.':'Where does it spill? At the full tank. Try a fix, then test again.')}
+$('race').onclick=fin;
+var last=0;function loop(now){var d=Math.min(1,(now-last)/1000||0);last=now;tick(d*SPEED);draw();requestAnimationFrame(loop)}
+draw();requestAnimationFrame(loop);clearLab();
 /* pretend map: made-up geometry, the same counts as the strip */
 var V=4016,X=new Float32Array(V),Y=new Float32Array(V),PA=new Int32Array(V),SZ=new Int32Array(V).fill(1),B=[[],[],[]],ICO={t:[],u:[],s:[],o:[]},PN=[],BX=[1e9,-1e9,1e9,-1e9],GEN=performance.now();
 (function(){var s=7,r=function(){s=s+1831565813|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},k,i,j,p,a,R,L,w=[],n=[],sw=0,c=16,u={};
@@ -165,7 +168,7 @@ $('zi').onclick=function(){zoom(1.6,W/2,H/2);inv()};$('zo').onclick=function(){z
 Array.prototype.forEach.call(TL,function(t){t.onclick=function(){var k=t.dataset.k;SEL=SEL==k?'':k;Array.prototype.forEach.call(TL,function(u){u.classList.toggle('sel',u.dataset.k==SEL)});$('mi').textContent=SEL?'Showing: '+t.childNodes[0].textContent+' '+t.childNodes[1].textContent+'.':'Tap a number above to find it on the map.';inv()};t.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t.onclick()}}});
 fit();
 /* quiz */
-var Q=[['The tank is full and it is still pouring. In this town, where does the extra water go?',['Up into the clouds','It vanishes into thin air','Out of the spill door and into the river'],2],["What is dad's job?",['Catch fish','Make the computer test about 10 times faster, and check the answers stay close enough to trust','Paint the pipes'],1]],QS,QA;
+var Q=[['The tank is full and it is still pouring. In this town, where does the extra water go?',['Up into the clouds','It vanishes into thin air','Out of the spill door and into the river'],2],["What does a sewer modeller do?",['Catch fish','Build a computer copy of the pipes, test storms on it, and find where it spills and how to fix it','Paint the pipes'],1]],QS,QA;
 function mkQuiz(){QS=0;QA=0;$('qs').textContent='';$('qz').innerHTML=Q.map(function(q,i){return '<div class=card><b>'+(i+1)+'. '+q[0]+'</b><div class=row>'+q[1].map(function(o,j){return '<button data-q='+i+' data-a='+j+'>'+o+'</button>'}).join('')+'</div></div>'}).join('');
  Array.prototype.forEach.call(document.querySelectorAll('#qz button'),function(b){b.onclick=function(){var i=+b.dataset.q,ok=+b.dataset.a==Q[i][2];
   Array.prototype.forEach.call(b.parentNode.children,function(x){x.disabled=true;if(+x.dataset.a==Q[i][2])x.style.background='#9be7a8';else if(x!==b)x.style.opacity=.45});if(!ok){b.style.background='#f4a3a3';b.insertAdjacentHTML('beforeend',' ✗')}else b.insertAdjacentHTML('beforeend',' ✓');
@@ -177,9 +180,12 @@ function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv;
  reset();S.x2=false;$('r').value=6;$('r').oninput();ck($('rv').textContent=='6','slider label');draw();
  $('r').value=5;$('go').onclick();ck($('r').disabled,'slider locked in a storm');for(i=0;i<400;i++)tick(.1);draw();ck(!$('r').disabled,'slider unlocked after');reset();S.x2=false;draw();ck(document.querySelectorAll('#tp button').length>=8,'tap buttons');
  $('xt').onclick();ck(S.x2,'extra tank placed');$('xt').onclick();ck(!S.x2,'extra tank removed');
- var a=run('tiny'),g=run('giant'),m=run('smart');
- ck(Math.abs(m.sp-a.sp)/a.sp<=.02,'clever steps must match the true spill');ck(Math.abs(g.sp-a.sp)/a.sp>.1,'giant must be wrong');ck(m.n*5<a.n,'clever must use far fewer steps');
- $('race').onclick();ck($('race').disabled,'race button locked');$('race').onclick();fin();ck($('x_tiny').textContent.indexOf('✓')>0,'tiny tick');ck($('x_giant').textContent.indexOf('✗')>0,'giant cross');ck($('x_smart').textContent.indexOf('✓')>0,'smart tick');
+ var b1=lrun(.5,140,6),b2=lrun(.5,240,6);ck(b1.sp>1&&b2.sp<1,'extra tank must fix the heavy storm');ck(lrun(.3,140,6).sp<1,'light storm must be fine');
+ var m0=lrun(1,140,6),m1=lrun(1,240,10);ck(m1.sp>1&&m1.sp<m0.sp,'monster storm still spills, but less with both fixes');
+ $('st1').onclick();$('fx1').checked=false;$('fx2').checked=false;$('race').onclick();ck($('lab').textContent.indexOf('Spills')==0,'heavy storm spills with no fix');
+ $('fx1').checked=true;$('fx1').onchange();ck($('lab').textContent.indexOf('Spills')<0&&$('lp').getAttribute('d')=='','changing the fix clears the result');$('race').onclick();ck($('lab').textContent.indexOf('No spill')==0&&$('tr').textContent.indexOf('fix worked')>0,'extra tank fixes heavy storm in the UI');
+ $('st0').onclick();$('fx1').checked=false;$('fx1').onchange();$('race').onclick();ck($('lab').textContent.indexOf('No spill')==0,'light storm: no spill');$('st1').onclick();
+
  [[2,4,2],[0,3,0],[2,3,1]].forEach(function(s){mkQuiz();var b=document.querySelectorAll('#qz button');[0,1].forEach(function(j){b[s[j]].onclick()});ck($('qs').textContent.indexOf('You got '+s[2]+' of 2')==0,'quiz score '+s[2])});
  reset();ck(S.pump===true,'pump on by default');$('r').value=5;draw();$('go').onclick();for(i=0;i<50;i++)tick(.1);draw();ck($('bl').getAttribute('class')=='on'&&$('fd').style.opacity=='1'&&$('od').style.opacity=='1','pump running: bolt and outlet on');
  $('pw').onclick();ck(!S.pump&&$('bl').getAttribute('class')==''&&$('fd').style.opacity=='0'&&$('ms').textContent.indexOf('Pump off!')==0&&$('pw').offsetHeight>=44,'pump off: bolt dark, outlet dry, status, big switch');
