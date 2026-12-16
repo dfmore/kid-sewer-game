@@ -345,7 +345,7 @@ function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv,o,tb,u,r0
  ck(!stars()&&$('tot').textContent=='★ 0/15'&&$('st1').textContent=='☆☆☆'&&$('say').textContent==GO[0][1]&&$('go').classList.contains('pu')&&$('xt').hidden&&$('pw').hidden&&$('fo1').hidden&&!$('go').disabled&&$('rv').textContent=='6'&&!S.x2&&!S.spills&&!busy()&&li===0&&!NR&&!NB&&$('nt').innerHTML===BK[1]&&bi===0&&$('br').innerHTML+$('bc').innerHTML==b1&&$('bcap').textContent==BL[0].c&&$('btest').hidden&&$('fo2').hidden
   &&!NWB&&!NSEL&&nwt()==NWO&&!$('nwq').open&&$('fo5').hidden&&$('nw').innerHTML.replace(/ class=""/g,'')===BK[0]&&$('j6').hidden&&!$('nav').hidden&&later==lt&&uid(),'the self-test leaves a fresh page');
  /* added in the refactor: the waits of the page, in ms. A change here changes a timing the child sees */
- later=lw0;ck(Object.keys(LW).sort(function(a,b){return a-b}).join()=='90,120,250,500,4000','the waits of the page are 90, 120, 250, 500 and 4000 ms, it asked for '+Object.keys(LW).join());
+ later=lw0;ck(JSON.stringify(LW)=='{"90":1738,"120":204,"250":118,"500":4,"4000":4}','the waits of the page, in ms, and how often the self-test meets each: it saw '+JSON.stringify(LW));
  /* added in the refactor: a fingerprint of the words of the goals, hints, lessons, job names, finish lines and map parts. If you change words on purpose, put the new number here */
  for(o=JSON.stringify([GO,JN,FJ,NWT]),u=0,i=0;i<o.length;i++)u=(u*31+o.charCodeAt(i))|0;ck(u==-1423084503,'the words of the tables changed: the fingerprint is '+u);
  return 'PASS'}
