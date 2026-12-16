@@ -2871,6 +2871,11 @@ async function checkH(browser) {
       /* item 7: no ▶ or ◀ anywhere a child can read, in the page text or in the scripts' strings */
       const arrows = await page.evaluate(function () { return /[▶◀]/.test(document.documentElement.outerHTML); });
       if (arrows) S.fail('item 7: the page still holds a ▶ or ◀');
+      /* the scripts live in files beside the page since the split, so outerHTML no longer holds their strings: read each file too */
+      (await page.evaluate(function () { return Array.prototype.map.call(document.querySelectorAll('script[src]'), function (e) { return e.getAttribute('src'); }); })).forEach(function (src) {
+        let code = ''; try { code = fs.readFileSync(path.join(path.dirname(FILE), src), 'utf8'); } catch (e) { S.fail('item 7: cannot read the script ' + src); }
+        if (/[▶◀]/.test(code)) S.fail('item 7: the script ' + src + ' still holds a ▶ or ◀');
+      });
       /* item 2, before star 2: the row takes no room */
       const pre = await page.evaluate(function () { const r = document.getElementById('xr'); if (!r) return null; const b = r.getBoundingClientRect(), g = document.getElementById('go'), c = document.getElementById('sc2'); return { hidden: r.hidden, h: b.height, afterGo: !!(g.compareDocumentPosition(r) & 4), beforeCount: !!(r.compareDocumentPosition(c) & 4), goBottom: g.getBoundingClientRect().bottom, cTop: c.getBoundingClientRect().top }; });
       if (!pre) S.fail('item 2: the row #xr is missing');
