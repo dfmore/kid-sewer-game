@@ -159,7 +159,7 @@ html:not(.js) .jo{display:none!important}
 </main>
 <script>
 document.documentElement.className='js';var $=function(i){return document.getElementById(i)},E=$('t');$('nj').hidden=true;var BK=['nw','nt','nws','br','bc'].map(function(i){return $(i).innerHTML.replace(/<!--\/?bake:\w+-->/g,'')}).concat($('br').getAttribute('viewBox'),$('bc').getAttribute('viewBox'),$('bcap').textContent);
-window.onerror=function(m,u,l){E.textContent='FAIL: '+m+' line '+l;E.style.display='block'};
+window.onerror=function(m,u,l){E.textContent='FAIL: '+m+' at '+String(u).split('/').pop()+':'+l;E.style.display='block'};
 </script>
 <script src="js/core.js"></script>
 <script src="js/frame.js"></script>

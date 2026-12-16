@@ -1,3 +1,5 @@
+/* selftest.js: selftest(), run by boot.js when the address ends in #test. Plays every job through the real handlers.
+   Left in the old dense style on purpose: it is test code and was not reformatted. */
 function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv,o,tb,u,r0,f0,b1=$('br').innerHTML+$('bc').innerHTML,shown=function(e){return getComputedStyle($(e)).display!='none'};
  /* the phone rules, measured on this device: no sideways scroll, tap targets 44 px, drawing text 11 px */
  function rules(){var w=document.documentElement,b=document.querySelectorAll('button,summary,input,.tz'),t=document.querySelectorAll('svg text'),i,r,v;
