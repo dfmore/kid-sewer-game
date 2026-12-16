@@ -99,7 +99,11 @@
      each star won, one by one. The run with the real AudioContext also flushes once and opens the finish.
    G can now also want that nothing at all moves on the page (where nothing pulses). It rests in job 5 as it opens, after
      a flush (having first seen the water of the map run while the flush rode), with a part picked, with the last star
-     won, and on the finish when its stars have lit. */
+     won, and on the finish when its stars have lit.
+   Changed in the refactor into script files (one check measures more, none weaker):
+   H item 7 looked for ▶ and ◀ in the page's outerHTML, which held the scripts' strings while the script was inline. The
+     scripts now live in js/, so it also reads each file a <script src> names. Run against broken copies: an arrow in a
+     heading still fails it, an arrow in a string of js/finish.js fails it, and the old gate let that second copy pass. */
 'use strict';
 const { chromium } = require('playwright');
 const fs = require('fs');

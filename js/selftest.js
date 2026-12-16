@@ -1,6 +1,8 @@
 /* selftest.js: selftest(), run by boot.js when the address ends in #test. Plays every job through the real handlers.
    Left in the old dense style on purpose: it is test code and was not reformatted. */
 function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv,o,tb,u,r0,f0,b1=$('br').innerHTML+$('bc').innerHTML,shown=function(e){return getComputedStyle($(e)).display!='none'};
+ /* added in the refactor: every wait the page asks for is noted in LW (but the redraw of job 1, which waits for the clock), and the banner for scripts off must hide */
+ var LW={},lw0=later;later=function(f,ms){if(f!==draw)LW[ms]=(LW[ms]||0)+1;lw0(f,ms)};ck($('nj').hidden&&!shown('nj'),'the banner for scripts off hides when scripts run');
  /* the phone rules, measured on this device: no sideways scroll, tap targets 44 px, drawing text 11 px */
  function rules(){var w=document.documentElement,b=document.querySelectorAll('button,summary,input,.tz'),t=document.querySelectorAll('svg text'),i,r,v;
   ck(w.scrollWidth<=w.clientWidth,'sideways scroll in job '+JOB);
@@ -121,7 +123,7 @@ function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv,o,tb,u,r0
   L.n.forEach(function(n,i){if(n[2]!='h')return;var a=$('bd'+i).getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2-C.top+R.top,u=R.width/$('br').viewBox.baseVal.width;
    ck([].some.call(document.querySelectorAll('#br rect'),function(e){var r=e.getBoundingClientRect(),d=Math.sqrt(Math.pow(r.left+r.width/2-x,2)+Math.pow(r.top+r.height/2-y,2));return r.width/u<36&&d/u>9&&d/u<36}),M+'a house must stand beside manhole '+i)})}
  var b0=stars(),bso=[],bsv={},ol=later,hq=[],MV='#br [class]:not(.tz),#bc [class]:not(.tz)',says=function(){return $('bms').textContent},fil=function(e){return $(e).getAttribute('fill')},cls=function(e){return $(e).getAttribute('class')};
- ['tick','bad','dry'].forEach(function(k){bsv[k]=SFX[k];SFX[k]=function(){bso.push(k)}});later=function(f){hq.push(f)};
+ ['tick','bad','dry'].forEach(function(k){bsv[k]=SFX[k];SFX[k]=function(){bso.push(k)}});later=function(f,ms){LW[ms]=(LW[ms]||0)+1;hq.push(f)};
  go(2);ck(JOB==2&&bi===0&&$('bcap').textContent=='The real street: Drip Road'&&$('say').textContent==GO[3][1][0]&&says()=='Lids open: 0 of 4.'&&$('btest').hidden&&$('fo2').hidden&&!document.querySelector('.pu')&&!STEP,'job 2 opens level 1: Drip Road, goal 4, nothing pulses');
  ck(cnt('#br .tz[data-l]')==4&&!cnt('#br [id^=bp]')&&cnt('#bc .tz')==1&&cnt('#bc [id^=bd]')==1&&$('bd4')&&!cnt('#bc [id^=bj]')&&$('br').getAttribute('viewBox')=='0 0 310 66'&&$('bc').getAttribute('viewBox')=='0 0 310 66'&&!bn()&&bsel<0&&!cnt(MV)&&$('br').innerHTML+$('bc').innerHTML==b1,'level 1: four shut lids and no pipe in the street, only the works dot in the copy');rules();
  i=mid('bo2');lv=$('br').getBoundingClientRect();o=$('bc').getBoundingClientRect();ck(lv.left==o.left&&lv.width==o.width&&lv.height==o.height&&o.top>lv.bottom,'the copy sits under the street, as wide and as high');
@@ -206,7 +208,7 @@ function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv,o,tb,u,r0
  ck(nr()=='This is Drip Road in the computer copy. Test a storm on it.'&&$('nlg').textContent=='Green: room. Yellow: nearly full. Red: flooding. Tap a pipe to change its size.','job 3: opening words and legend');
  ck($('nt').innerHTML===BK[1]&&$('nt').textContent.indexOf('Drip Road')==0&&gr()==4&&!pud()&&!NR&&document.querySelectorAll('#nt .tz[data-p]').length==4&&!document.querySelector('#nt .tz[data-t]'),'job 3 opens as the saved picture: untested, four grey pipes with a tap zone each, no tank');
  /* a test that is cut short. later() is held back here, so the test stops after its first pipe. Then the child leaves the job, or the level loads again */
- var lt=later,q=[];later=function(f){q.push(f)};
+ var lt=later,q=[];later=function(f,ms){LW[ms]=(LW[ms]||0)+1;q.push(f)};
  $('ntest').onclick();ck(NB==1&&q.length==1&&gr()==3&&$('np0').getAttribute('fill')=='#5fbf7a'&&$('ntest').disabled&&$('ntest').textContent=='Testing...'&&nr()=='Testing the Heavy storm...','while a test plays the first pipe has its colour, and the button waits');
  go(5);q.pop()();ck(!NB&&!NR&&!q.length&&!$('ntest').disabled&&!TRY[6]&&stars()==n0,'a test stops when the child leaves the job: no star and no miss');
  go(3);$('ntest').onclick();go(4);q.pop()();ck(li==1&&!NB&&NR&&pud()==1&&!q.length&&!TRY[6]&&!TRY[9]&&stars()==n0,'a test from before a level loads stops, and the new level keeps its own picture');
@@ -286,7 +288,7 @@ function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv,o,tb,u,r0
  ck(ND.every(function(n,i){return !i||near(n.x,n.y)==i}),'a tap right on a manhole finds that manhole');
  ck(nwt()==NWO&&NWO=='Tap anywhere on the map to flush a toilet there.'&&!$('nwr').firstChild&&!NWB&&!NSEL&&!$('nw').classList.contains('on')&&!$('nwq').open&&$('nwl').parentNode==$('nwq')&&$('nwl').children.length==6&&$('fo5').hidden&&$('nw').innerHTML===BK[0],'the map as the job opens: the saved picture, no flush, and the six part buttons inside the closed What is everything?');rules();
  /* a flush that is held back, to watch it ride: later() waits here. From the manhole next to the works it rides 1 pipe and wins star 14 only */
- snd=[];['flush','tick','star'].forEach(function(k){sv[k]=SFX[k];SFX[k]=function(){snd.push(k)}});q=[];later=function(f){q.push(f)};
+ snd=[];['flush','tick','star'].forEach(function(k){sv[k]=SFX[k];SFX[k]=function(){snd.push(k)}});q=[];later=function(f,ms){LW[ms]=(LW[ms]||0)+1;q.push(f)};
  flu(one);ck(NWB==1&&q.length==1&&snd.join()=='flush'&&nwt()=='Whoosh!'&&$('nw').classList.contains('on')&&$('nwp').getAttribute('d')=='M'+pnt(one)+'L586,350'&&seg()==1&&dat()==pnt(one)&&stars()==13,'a flush starts with its sound: the orange line runs from the manhole to the works, the dot sits on the manhole, the water runs');
  flu(far);$('nwl').children[2].onclick();ck(q.length==1&&NWB==1&&!NSEL&&seg()==1&&snd.join()=='flush','a tap on the map and a part button wait while a flush rides');
  q.shift()();ck(nwt()=='Whoosh! 1 pipe...'&&dat()=='586,350'&&snd.join()=='flush,tick'&&q.length==1&&NWB==1&&stars()==13,'the dot rides one pipe with a tick and the line counts it: no star before it arrives');
@@ -331,7 +333,7 @@ function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv,o,tb,u,r0
  GOT=[];go(6);$('fl').children[2].onclick({detail:2});ck(JOB==6,'the second tap of a double tap on a line of the finish is ignored');$('fl').children[2].onclick({detail:1});ck(JOB==3,'a single tap on a line of the finish opens its job');[[5,'tried'],[6,'did']].forEach(function(a){GOT=[];for(i=0;i<a[0];i++)GOT[i]=1;go(6);ck(document.querySelector('#j6 h2').textContent=='You '+a[1]+' my dad\'s job!'&&$('say').textContent=='You '+a[1]+' my dad\'s job!','with '+a[0]+' stars the heading and the bar say "You '+a[1]+' my dad\'s job!"')});
  GOT=[];for(i=0;i<15;i++)GOT[i]=i!=4&&i!=14;go(6);ck($('fr').textContent=='You are a Flood Fixer! 13 of 15 stars.'&&$('fl').children[1].firstChild.textContent=='★☆★'&&$('fl').children[4].firstChild.textContent=='★☆','stars won out of order');$('fm').onclick();ck(JOB==2,'Get the missing stars opens the job of the first goal not won');
  /* the stars light one by one: later() waits here. A row from an earlier visit stops */
- GOT=[1,1,1];q=[];later=function(f){q.push(f)};snd=[];go(6);ck(snd.join()=='fin'&&q.length==1&&!document.querySelector('#fs .on')&&$('fs').textContent==Array(16).join('☆'),'the finish opens with its tune and 15 empty stars');
+ GOT=[1,1,1];q=[];later=function(f,ms){LW[ms]=(LW[ms]||0)+1;q.push(f)};snd=[];go(6);ck(snd.join()=='fin'&&q.length==1&&!document.querySelector('#fs .on')&&$('fs').textContent==Array(16).join('☆'),'the finish opens with its tune and 15 empty stars');
  q.shift()();ck(document.querySelectorAll('#fs .on').length==1&&$('fs').firstChild.textContent=='★'&&snd.join()=='fin,lit0'&&q.length==1,'the first star lights with a soft note');
  go(6);ck(!document.querySelector('#fs .on')&&q.length==2,'the finish opens again with empty stars');q.shift()();ck(!document.querySelector('#fs .on')&&q.length==1,'the row from the earlier visit stops');
  for(i=0;q.length&&i<99;i++)q.shift()();ck(i==4&&document.querySelectorAll('#fs .on').length==3&&$('fs').textContent=='★★★'+Array(13).join('☆'),'three stars light for three stars won, and then nothing runs on');
@@ -342,4 +344,8 @@ function selftest(){function ck(c,m){if(!c)throw new Error(m)}var i,lv,o,tb,u,r0
  GOT=[];TRY=[];STEP=0;XE='';reset();S.x2=false;$('r').value=6;li=0;nload();bi=0;bload();nwNew();$('nwq').open=false;go(1);
  ck(!stars()&&$('tot').textContent=='★ 0/15'&&$('st1').textContent=='☆☆☆'&&$('say').textContent==GO[0][1]&&$('go').classList.contains('pu')&&$('xt').hidden&&$('pw').hidden&&$('fo1').hidden&&!$('go').disabled&&$('rv').textContent=='6'&&!S.x2&&!S.spills&&!busy()&&li===0&&!NR&&!NB&&$('nt').innerHTML===BK[1]&&bi===0&&$('br').innerHTML+$('bc').innerHTML==b1&&$('bcap').textContent==BL[0].c&&$('btest').hidden&&$('fo2').hidden
   &&!NWB&&!NSEL&&nwt()==NWO&&!$('nwq').open&&$('fo5').hidden&&$('nw').innerHTML.replace(/ class=""/g,'')===BK[0]&&$('j6').hidden&&!$('nav').hidden&&later==lt&&uid(),'the self-test leaves a fresh page');
+ /* added in the refactor: the waits of the page, in ms. A change here changes a timing the child sees */
+ later=lw0;ck(Object.keys(LW).sort(function(a,b){return a-b}).join()=='90,120,250,500,4000','the waits of the page are 90, 120, 250, 500 and 4000 ms, it asked for '+Object.keys(LW).join());
+ /* added in the refactor: a fingerprint of the words of the goals, hints, lessons, job names, finish lines and map parts. If you change words on purpose, put the new number here */
+ for(o=JSON.stringify([GO,JN,FJ,NWT]),u=0,i=0;i<o.length;i++)u=(u*31+o.charCodeAt(i))|0;ck(u==-1423084503,'the words of the tables changed: the fingerprint is '+u);
  return 'PASS'}
