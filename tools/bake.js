@@ -5,9 +5,13 @@
 // The street of jobs 3 and 4 is saved as level 0 (Drip Road), untested. The two pictures of job 2 are
 // saved as level 2 (Puddlewick) with every pipe copied and nothing lit, together with their viewBox.
 // The drawing code runs here with only $ and Math, so it must not use document, timers or sound.
-const fs=require('fs'),vm=require('vm'),f=require('path').join(__dirname,'..','dads-job.html');
+// The drawing code is read from the job files in js/. It is cut out between two marker texts, so keep
+// the comments '/* one pretend network', '/* one pipe line for jobs 3 and 4', '/* job 2, build the computer copy'
+// and the lines 'var NWT=', 'function nload()', 'function bload()' as they are.
+const fs=require('fs'),vm=require('vm'),path=require('path'),f=path.join(__dirname,'..','dads-job.html');
 let h=fs.readFileSync(f,'utf8');
-function slice(a,b){const i=h.indexOf(a),j=h.indexOf(b,i);if(i<0||j<0)throw new Error('marker '+a);return h.slice(i,j)}
+const src=['job2-build','job34-street','job5-town'].map(n=>fs.readFileSync(path.join(__dirname,'..','js',n+'.js'),'utf8')).join('\n');
+function slice(a,b){const i=src.indexOf(a),j=src.indexOf(b,i);if(i<0||j<0)throw new Error('marker '+a);return src.slice(i,j)}
 function run(code,call){const out={};const $=id=>(out[id]=out[id]||{innerHTML:'',textContent:'',setAttribute(k,v){this[k]=v}});vm.runInNewContext(code+';'+call,{$,Math});return out}
 function put(name,val){const a='<!--bake:'+name+'-->',b='<!--/bake:'+name+'-->',i=h.indexOf(a),j=h.indexOf(b);if(i<0||j<0)throw new Error('bake marker '+name);h=h.slice(0,i+a.length)+val+h.slice(j)}
 function box(id,val){const re=new RegExp('(<svg id='+id+' viewBox=")[^"]*');if(!re.test(h)||!val)throw new Error('viewBox of '+id);h=h.replace(re,(m,a)=>a+val)}
