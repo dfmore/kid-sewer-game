@@ -80,4 +80,5 @@ No real customer data in this repo: no network geometry, figures, names or IDs. 
 - Known limits: iOS 14.4 and older do not support `gap` in a flex row, so the buttons of a row touch each other there. No such phone has run the page.
 - Known limits: a double tap on Next job can skip a job. Only the storm buttons and the finish lines ignore the second tap of a double tap. Safari has not run this guard.
 - Known limits: the small parts of the storm picture in job 1 are tap targets under 44 px, and the self-test does not measure them.
+- Known limits: the page loads 10 files. If one script fails to load, the child sees only the picture story and cannot play. Just after a push to `main`, a phone may hold the old HTML with new scripts for up to 10 minutes, because GitHub Pages lets browsers keep files that long. So do not push while a shared link is fresh. If loads fail in practice, merge the scripts into fewer files.
 - Known limits: no real phone has checked that a pull down at the top of the page no longer reloads it.
