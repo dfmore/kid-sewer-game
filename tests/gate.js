@@ -3,7 +3,7 @@
    node tests/gate.js [--file PATH] [--shots DIR] [--jobs 1,2,3,4,5,6] [--only A,B,C,D,E,F,G,H]
    One line per check (OK or FAIL and what was measured), details of a failure indented under it.
    Exit code 1 when any check fails, else 0.
-   Comments such as "spec 3.1" name sections of the old build spec: git show 7c242ab:tests/SPEC.md
+   Comments such as "spec 3.1" name sections of the old build spec: git show "$(git log -1 --format=%h --diff-filter=D -- tests/SPEC.md)^:tests/SPEC.md"
    Status of the parts: A, B, C, E, F, G and robot job 1 (D) are written for stage 1 and have run against the
    stage 1 page, and against broken copies of it (each check was seen to fail on a fault it is there for).
    Robot job 5 and the finish (D) were drafted from spec sections 5 and 6 before those were built. Stage 4 built them,
