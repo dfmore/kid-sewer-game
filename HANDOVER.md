@@ -43,7 +43,7 @@ The page loads its scripts with plain `<script src>` tags at the end of the body
 - `js/boot.js`: marks the page `js`, which shows the controls, opens job 1, and runs the self-test on `#test`. It loads last. It first checks one function from each file. So while the scripts load, or if one fails to load, the page shows the scripts-off picture story and not dead controls. A failed load shows no message: look in the browser's network tab.
 - Each file starts with a comment that says what it holds, the names it owns and the controls it wires.
 - `tools/bake.js` writes the scripts-off pictures. `tools/jscheck.js` checks the scripts (see "Checks").
-- `tests/`: the gate, the size runner and the spec.
+- `tests/`: the gate and the size runner.
 
 ## Run it locally
 Open `dads-job.html` straight from disk in Chrome or Safari. No server is needed. Add `#test` to the address to run the self-test. To try it on a phone on the same Wi-Fi, run `python3 -m http.server 8000` in the folder and open `http://<computer address>:8000/dads-job.html` on the phone.
@@ -64,21 +64,14 @@ Open `dads-job.html` straight from disk in Chrome or Safari. No server is needed
 - A page opened from disk gets only `Script error.` for an error thrown while a script file loads, because Chrome treats each file on disk as a stranger to the page. Serve the folder (`python3 -m http.server 8000`) to see the full message. GitHub Pages serves all files from one address, so the live page shows it in full.
 
 ## Decision: scripts in files (December 2026)
-The owner dropped the one-file rule, to make the game easier to debug. A Fable advisor proposed the design and the helper took it:
-- Classic script files, not ES modules. Modules do not load from a file on disk, and the gate and the self-test reach and replace globals (the self-test swaps `later` and sounds), which module imports do not allow. Classic files keep every global as it was, so the gate needed one change only.
-- No package, no build step. Nothing to install, and what is in the repository is what the browser runs.
-- Cut only at the old section comments, then a whitespace-only reformat of the game files, proved token by token with `tools/jscheck.js same`, and again by the final review with a separate parser. The header comments came in the same commit as the reformat, so to rerun `same` against commit c039ba4, first delete the header comment at the top of each file. No name was changed, no logic was touched.
-- Left as they were: the CSS stays inline (a separate file buys nothing in the developer tools and adds a request the layout waits for), the scripts-off pictures stay in the HTML, the self-test keeps its dense style.
-- No debug handle: the globals are the handle. A second handle would go stale.
-- The one gate change: check H item 7 looked for the arrows ▶ and ◀ in the page text, which held the scripts' strings. It now also reads each script file.
-- The strongest argument against: a phone now loads 10 files instead of 1. If one script fails to load, the child sees only the picture story and cannot play. Just after a push to `main`, a phone may also hold the old HTML with new scripts for a few minutes, because GitHub Pages lets browsers keep files for 10 minutes. A child plays once, so that is the worst moment. The advisor's fallback, if this happens: fewer files (core and frame, the jobs, the self-test, boot).
+The owner dropped the one-file rule, to make the game easier to debug. The scripts are classic files, not ES modules, because the gate and the self-test replace globals, which modules do not allow. There is no package and no build step.
 
 ## Rule
 No real customer data in this repo: no network geometry, figures, names or IDs. Every number shown is pretend and labelled that way.
 
 ## State
 - Built: `dads-job.html` and the scripts in `js/`, about 173 KB in all. It has the five jobs, the 15 stars, the finish, the sound, the scripts-off picture story and the self-test. The old 25 KB target no longer applies.
-- Checked in headless Chromium: the self-test says `PASS` at 360x640, 375x740, 430x932, 540x720, 600x900, 768x1024, 844x390 and 1280x800. A test robot played the five jobs and the finish with real taps at 375 px wide and won all 15 stars. With scripts off the page shows its pictures and the four captions. These checks are in `tests/`: `node tests/gate.js` runs the robot child and the phone checks (about 7 minutes), and `node tests/sizes.js` runs `#test` at 8 screen sizes. Both need Node and the `playwright` package with Chromium. `tests/SPEC.md` is the build spec the gate was written from.
+- Checked in headless Chromium: the self-test says `PASS` at 360x640, 375x740, 430x932, 540x720, 600x900, 768x1024, 844x390 and 1280x800. A test robot played the five jobs and the finish with real taps at 375 px wide and won all 15 stars. With scripts off the page shows its pictures and the four captions. These checks are in `tests/`: `node tests/gate.js` runs the robot child and the phone checks (about 7 minutes), and `node tests/sizes.js` runs `#test` at 8 screen sizes. Both need Node and the `playwright` package with Chromium.
 - Hosted: GitHub Pages serves the `main` branch from the root of this repository, so a push to `main` changes the live game. The game is at `https://<account>.github.io/kid-sewer-game/dads-job.html`. The site is public, also while the repository is private, and it serves every file on `main`, this handover too. On the first day of hosting, the self-test said `PASS` at 8 screen sizes from the live address in headless Chromium.
 - Left: No child has played it yet. The build environment could not check Safari or the sound by ear. Open `dads-job.html#test` on a real iPhone to run the phone rules there.
 - Caution: preview panes show a static copy, so run `#test` in a real browser too.

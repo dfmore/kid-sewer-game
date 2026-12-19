@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* The gate for "What my dad does". Written from tests/SPEC.md section 9, not from the game code.
-   node tests/gate.js [--file PATH] [--shots DIR] [--jobs 1,2,3,4,5,6] [--only A,B,C,D,E,F,G]
+/* The gate for "What my dad does". Written from the game rules, not from the game code.
+   node tests/gate.js [--file PATH] [--shots DIR] [--jobs 1,2,3,4,5,6] [--only A,B,C,D,E,F,G,H]
    One line per check (OK or FAIL and what was measured), details of a failure indented under it.
    Exit code 1 when any check fails, else 0.
    Status of the parts: A, B, C, E, F, G and robot job 1 (D) are written for stage 1 and have run against the
