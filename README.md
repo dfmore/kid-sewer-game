@@ -9,3 +9,5 @@ All numbers in the game are pretend. The game holds no real network data.
 To run the self-test, open `dads-job.html#test` in a browser. It says `PASS` or `FAIL`. The tests in `tests/` need Node and the `playwright` package with Chromium: run `node tests/sizes.js`.
 
 See `HANDOVER.md` for how the game is built.
+
+Licence: MIT, see `LICENSE`.
