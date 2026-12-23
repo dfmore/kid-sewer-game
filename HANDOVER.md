@@ -1,84 +1,66 @@
-# Kid sewer game: handover
+# What my dad does: handover
 
-A single-page browser game that shows a child (about 7 to 12) what a sewer modeller does. The owner works on it in spare minutes. The topic is general sewer hydraulic modelling, not any one project and not model speed.
+A phone browser game for children of about 7 to 12. It shows what a sewer modeller does. The topic is general sewer modelling, not any one project. Every number, name and network in it is pretend.
 
-## Story
-A sewer modeller builds a computer copy of the pipes, tests storms on it before they happen, finds where it floods or spills, and tries fixes. The page tells this in five jobs. Its title is "What my dad does". The child can win 15 stars. A finish screen then gives a rank.
+## The idea
 
-1. Make a storm (stars 1 to 3). The child sets the rain from 1 to 10 and presses "Make it rain". Water runs off the roofs into the pipes. A tank holds it and a pump sends it on to the works. A huge storm fills the tank. Dirty water then spills into the river and the fish turn sad. The child digs an extra tank to save the fish. A tap on a part of the picture says what the part does. The picture has 14 parts. The box "What is everything?" holds a button for 9 of them. The other 5 are the pipe to the works, the extra tank, the power pole, the clean water pipe and the rain cloud. They answer to a tap only. The extra tank answers after the child digs it.
-2. Build the copy (stars 4 to 6). The real place is on top and the computer copy is under it. On Drip Road the child opens four manhole lids and joins the dots. Next comes Puddlewick, with its tank and pump. On level 3 the child tests a rushed copy, adds the missing pipes and tests again.
-3. Test a storm (stars 7 to 9). One street has four houses and four manholes. The child picks a Light, Heavy or Monster storm and presses "Test the storm". The pipes turn green, yellow or red, and a manhole floods. The child taps a pipe to make it bigger. The flood can move along the line. The Monster storm floods even the biggest pipes. Only the Heavy storm can win star 8.
-4. Pick the fix (stars 10 to 13). Four streets each have a few coins. A bigger pipe costs 2 coins, a tank costs 3 and a stronger pump costs 1. A plan wins its star when the Heavy storm floods nothing and the plan costs no more than the coins.
-5. The whole town (stars 14 and 15). One pretend town has 138 pipes, and every pipe leads down to the works. A tap anywhere on the map flushes a toilet at the nearest manhole. An orange dot rides the pipes to the works, and a line under the map counts them. The first flush that reaches the works wins star 14. A ride of 15 pipes or more wins star 15. 43 of the 138 manholes give such a ride. The longest ride is 20 pipes. The box "What is everything?" holds six buttons. Each button lights one kind of part on the map and says what it does.
+One rainy night in Puddlewick, painted like a picture book and cut open, so that the child sees under the street. The water is the only thing that moves like real life. The world is the interface: the child squeezes the cloud, digs in the soil, draws pipes with a finger and touches a pipe to make it fatter. Each star won lights up in the sky over the town. The fifteen together draw Queenie the fish with her crown.
 
-The finish shows a fish with a crown. A row of 15 stars lights up one by one, one star for each star the child has won. The rank is Puddle Spotter (0 to 5 stars), Pipe Tester (6 to 10), Flood Fixer (11 to 14) or Chief Modeller of Puddlewick (15). Five lines say what my dad does all day, and a tap on a line opens its job. Under them are a question to ask my dad and two extra-hard tasks. "Get the missing stars" opens the job of the first goal the child has not won. It hides at 15 stars. "Play again" loads the page again.
+The cast: the child who tells the story (yellow raincoat, the voice of every sentence), Dad (white helmet, tablet), Queenie (the fish), the cloud (its mood is the storm), Biscuit the dog (he has the bone that the dinosaur in the soil misses).
 
-Must hold (owner): the game is played on a phone. Someone taps a link in WhatsApp, it opens in Chrome or Safari, and they play. Built and checked at 360, 375 and 430 px wide: no sideways scroll, every tap target at least 44 px, drawing text at least 11 px on screen, touch only, the storm picture pinned at the top while the controls scroll. Keep these when changing the page. The page needs a web address to be opened from a link; hosting it is the owner's decision.
+Two worlds. The real town is paint and clay, and its water is brown or river blue. The copy is glass, and its water is light: brown water never appears there. A street that the child fixes in job 4 turns, in a growing circle, into the real street.
 
-## Technical approach
-- The page is `dads-job.html` with its scripts in `js/` (see "Layout" below). Hand-drawn inline SVG only. No real network geometry. The page loads nothing from outside: no libraries, fonts, images or web addresses. Two exceptions sit beside the page: `icon.png` is the icon of the browser tab and of the home screen, and `og.png` (1200 by 627) is the picture of the link preview in WhatsApp and LinkedIn. The `og:image` tag names `og.png` by its full address on GitHub Pages, because a link preview needs a full address. The page has explicit `<head>` and `<body>` tags, because the LinkedIn preview reads no tag without them. The game works without both pictures. The scripts are plain ES5: `var`, `function` and `$('id')`, one statement per line. They build each drawing as a string.
-- The frame. `GO` lists the 15 goals. Each entry is `[job, what the bar says, what the child found out, hint]`. `GOT` holds the stars the child has won. `TRY` counts the misses of each goal. `star(k)` wins goal `k`, plays the star sound and shows what the child found out in a green line. `miss()` counts a try that did not win the goal on show. After two misses the bar shows the hint, when the goal has one. Three cases differ. Goal 6 shows no hint before the copy is tested. Goal 3 with the extra tank dug shows the hint of goal 2. Job 4 over its coins shows a coin hint in place of the hint of the goal: it says to shrink a pipe that is over its start size, or else to fill a tank in. On Splash Street it says to fill a tank in while a tank is dug. `act()` puts the green line away when the child starts something new. `go(j)` opens job `j`, and 6 is the finish. `SEC[job]` names the section that shows the job. Jobs 3 and 4 share one section, so the page has four picture sections and the finish. `EN[job]` runs when a job or its next level opens. `PU[job](k)` names the control that pulses for goal `k`. Job 5 has no `PU`, because the child taps the map there and a picture does not pulse. `bar()` redraws the bar: the star count, then the goal sentence or the wide button ("You won a star! Next →", "All stars here! Next job →" or "All stars here! Finish →").
-- Timing. `later(f,ms)` holds the only `setTimeout` of the page. `TEST` is true when the address ends in `#test`. In test mode `later` runs at once and the page makes no sound.
-- Rest. When the child does nothing, nothing runs: no animation-frame loop, no timer loop and no endless animation in a picture. Only the next control pulses. A reward animation runs for a few seconds and stops. Job 1 runs its `requestAnimationFrame` loop (`tick`, `draw`) only while water moves.
-- Sound. The browser makes every sound with WebAudio (`tone`, `hiss`, `rain`). The page holds no sound file. Sound starts at the first tap. The button in the bar turns it off and on. `sfx(name)` plays one sound of the table `SFX`. Nothing depends on hearing a sound.
-- The page keeps the stars in memory only. A reload starts again at 0 stars.
-- Job 2. `BL` holds the three build levels: caption `c`, nodes `n` as `[column, row, kind]`, links `l`, `lid` when the lids start shut and `pre` for the links already in the copy. `btap(i)` is the dot rule. `bdraw()` draws both pictures.
-- Jobs 3 and 4. `LV` holds the five levels. Each level has a name `n`, the water from each house `q`, the start sizes `ps` and the storms on offer `st`. A level of job 4 also has its coins `b`. `tk` says that the child may dig tanks. `pu` says that the last link is a pump. Job 3 is level 0. Job 4 is levels 1 to 4. `net(storm, sizes, q, tanks)` returns for each manhole the flow, the pipe capacity, what a tank holds back and the flood. These are steady peak flows in pretend units. `ndraw()` draws the street.
-- Job 5. `ND` holds the pipe tree: 139 points, and each point but the works has a downstream parent. That makes 138 pipes, and every pipe reaches the works. `nwBuild()` draws the map. Pipe width grows with the number of pipes upstream. `near(x,y)` finds the nearest manhole. `nwFlush(i)` rides from it. `nwPick(k)` lights one kind of part. `NWT` holds the words of the six parts.
-- The finish. `EN[6]` fills it in. `frank(n)` gives the rank for `n` stars. `fhead(n)` gives the heading of the finish and the words in the bar: "You did my dad's job!" with 6 stars or more, "You tried my dad's job!" with fewer. `FJ` holds the five lines.
-- No-script fallback. A banner says to open the file in a browser. Each of the four picture sections shows its picture and one caption (class `nj`). The controls and the finish stay hidden until scripts run (class `jo`). The picture of job 1 is plain SVG. The pictures of jobs 2 to 5 are saved copies in the HTML.
-- Bake tool. `node tools/bake.js` runs the drawing code of `js/job2-build.js`, `js/job34-street.js` and `js/job5-town.js` outside a browser. It writes the saved copies between the markers `<!--bake:NAME-->` and `<!--/bake:NAME-->`. The names are `nw` (the town map), `nws` (the line of numbers under the map), `nt` (the street of jobs 3 and 4), `br` and `bc` (the two pictures of job 2). It also sets the `viewBox` of `br` and `bc`. Run it after a change to that drawing code or to the level data it draws. `#test` fails with a clear message when the saved copies are stale.
-- Self-test. `dads-job.html#test` runs `selftest()` and writes `PASS` or `FAIL: reason at file.js:line` into `<pre id="t">`. It plays all five jobs and the finish through the real handlers, up to 15 stars. It proves the facts of the level data with its own search. For jobs 3 and 4 it tries every plan of each level. For job 2 it plays the dot rule from every state a child can reach, and it checks the test of level 3 for every set of pipes. For job 5 it counts every ride of the map and flushes from every manhole. It ends with the page in its fresh state. Three checks were added in the refactor: the waits the page asks of `later()` must be 90, 120, 250, 500 and 4000 ms, each met as often as before in the self-test, and the words of the tables `GO`, `JN`, `FJ` and `NWT` must match a fingerprint. After changing those words on purpose, put the new number from the failure message into `js/selftest.js`. The self-test also checks that the scripts-off banner hides when scripts run. The checks of sizes in job 2 work in drawing units, so `#test` passes on a wide screen too.
-- Phone rules. The self-test calls `rules()` in every job and level. `rules()` measures the device it runs on: no sideways scroll, every tap target at least 44 px, and drawing text at least 11 px on screens up to 560 px wide. It allows for rounding, so 43.5 px and 10.95 px pass. So `#test` on a real phone checks that phone.
-- Keep global names distinct across all the script files. `node tools/jscheck.js names` checks it.
+## The story in five jobs
 
-## Layout
-The page loads its scripts with plain `<script src>` tags at the end of the body, in this order. They are classic scripts, not modules, so they all share one global scope and work when the file is opened from disk.
-- `dads-job.html`: the markup, the CSS, the scripts-off pictures (between the bake markers) and a short inline script. The inline script runs first: it defines `$`, hides the scripts-off banner, keeps a copy of the saved pictures for the self-test (`BK`) and reports errors.
-- `js/core.js`: test mode, `later()`, the sound.
-- `js/frame.js`: the goals (`GO`), the stars, the hints, the bar, `go()`.
-- `js/job1-storm.js`, `js/job2-build.js`, `js/job34-street.js`, `js/job5-town.js`: one file for each job. Jobs 3 and 4 share one file, as they share one section.
-- `js/finish.js`: the finish.
-- `js/selftest.js`: `selftest()`. It is test code and keeps the old dense style.
-- `js/boot.js`: marks the page `js`, which shows the controls, opens job 1, and runs the self-test on `#test`. It loads last. It first checks one function from each file. So while the scripts load, or if one fails to load, the page shows the scripts-off picture story and not dead controls. A failed load shows no message: look in the browser's network tab.
-- Each file starts with a comment that says what it holds, the names it owns and the controls it wires.
-- `tools/bake.js` writes the scripts-off pictures. `tools/jscheck.js` checks the scripts (see "Checks").
-- `tests/`: the gate and the size runner.
+1. **Make a storm** (stars 1 to 3). Hold the cloud: rain 1 to 10. The tank fills. At 9 or 10 it runs over into the standpipe and out into the river, and Queenie turns grey. Dig a second tank with four touches and make the big storm again. After that the pump has a switch on its pole.
+2. **Build the copy** (stars 4 to 6). The real place is on top, Dad's tablet is below. Open four lids: each sends a dot of light down into the copy. Slide a finger from dot to dot to draw the pipes. The third copy was made in a rush: rain on both, see where the water stops, add the two missing pipes.
+3. **Test a storm** (stars 7 to 9). Drip Road in the copy. Pick a Light, Heavy or Monster storm by name. A tap on the big cloud repeats the storm that is lit, a hold picks a bigger one. Touch a pipe to change its size. A flood is a fountain that lifts the manhole lid.
+4. **Pick the fix** (stars 10 to 13). Four streets with 2, 3, 5 and 7 coins. A bigger pipe costs 2, a tank 3, a stronger pump 1. Undo is free: one round button takes back one touch at a time.
+5. **The whole town** (stars 14 and 15). 138 pipes seen from above. A touch flushes a toilet, and a duck rides the pipes to the works. The camera rides along, and the duck pops out into the clean river.
 
-## Run it locally
-Open `dads-job.html` straight from disk in Chrome or Safari. No server is needed. Add `#test` to the address to run the self-test. To try it on a phone on the same Wi-Fi, run `python3 -m http.server 8000` in the folder and open `http://<computer address>:8000/dads-job.html` on the phone.
+In play, the bubble at the top says what to do. After a star it turns yellow and says what the child found out. A button at the bottom comes only when a new picture waits.
+
+**The finish.** The big storm crosses the four streets. Each stands as the child left it: a street that was not fixed floods. Then the storm reaches the river, the sky clears, and the stars light one by one. Queenie gets her crown only for all 15.
+
+## Rules of the game
+
+`src/rules.js` holds them and touches no page. Two small ones stand in `src/job5.js`: the first ride wins star 14, a ride of 15 or more wins star 15. `tests/rules.test.js` plays it against the rules of the first version, which stand unchanged in `tests/old/`. Change a rule only on purpose, and then change the test with it.
+
+- Job 1: rain for 25 game seconds, pump 4 a second, tank 100, with the second tank 200. Rain 8 just fits, rain 9 spills.
+- Jobs 3 and 4: steady peak flows. Sizes carry 6, 10 and 16. A tank holds back up to 4. Storms are half, one and two times the water of the houses. Under 70 % full is green, over it yellow, a flood is red.
+- Job 5: a tree of 139 places, 138 pipes. 43 manholes give a ride of 15 or more. The longest ride is 20.
+- Ranks: Puddle Spotter (0 to 5 stars), Pipe Tester (6 to 10), Flood Fixer (11 to 14), Chief Modeller of Puddlewick (15).
+
+## Files
+
+- `src/index.html`: the page, its style and the parts made of HTML (bubble, buttons, star map).
+- `src/rules.js`: the rules. `src/words.js`: the goals, the lessons, the hints and the words of the parts. Short words such as labels and answers stand in the scene files. `src/sound.js`: every sound, made in code.
+- `src/gl.js`: the water. One WebGL canvas with pipes, tanks, the river and drops that join into liquid. It knows no rules.
+- `src/paint.js`: the brushes. `src/actors.js`: the cast.
+- `src/app.js`: the loop, the touch, the wave between jobs, the ghost hand, the stars, saving.
+- `src/job1.js`, `job2.js`, `job34.js`, `job5.js`, `finish.js`: the scenes. `job34.js` serves jobs 3 and 4, `finish.js` holds the title, the finish and the star map. A scene has `paint` (the still picture), `step` and `draw`, and as needed `down`, `move`, `up`, `demo` (what the ghost hand shows) and `parts` (what the ? button names).
+- `build.js`: puts all of it into `dads-job.html`, one file. Run it after each change in `src/`, and commit the result. `node build.js --page FILE` also writes the page without the tags for the tab icon and the shared link, for a private test page.
+- `icon.png` (512 by 512) and `og.png` (1200 by 627, under 300 KB): the icon of the tab and the home screen, and the picture of a shared link in WhatsApp or LinkedIn. The tags in `src/index.html` name `og.png` by its full address on GitHub Pages, because a preview needs a full address. After a change of a picture, raise the `?v=` number in those tags.
 
 ## Checks
-- `node tests/sizes.js`: the self-test at 8 screen sizes, about 30 seconds.
-- `node tests/gate.js`: the robot child and the phone checks, about 7 minutes. Options: `--file PATH`, `--jobs 1,2,...`, `--only A,B,...`, `--shots DIR`.
-- `node tools/jscheck.js names`: no top-level name declared in two files.
-- `node tools/jscheck.js same OLD NEW`: proves that a reformat changed only whitespace.
-- After a change to drawing code or level data, run `node tools/bake.js` and commit the changed `dads-job.html`.
-- On a real iPhone, open the live address with `#test` at the end. `PASS` means the phone rules hold on that phone.
-- The gate and the size runner need Node and the `playwright` package with Chromium.
 
-## Debugging
-- There is no special debug handle. The game's state is in plain globals, so the browser console is the handle: type `JOB`, `GOT`, `S`, `LV[li]` or `ND.length` to read state, and `go(4)` to jump to a job. To win stars without playing, set `GOT[k]=1`, then call `bar()`. The gate reads the same globals.
-- In the browser's developer tools, each part of the game is its own file, with one statement per line, so a breakpoint can go on any statement.
-- `#test` names the file and line of a failure, for example `FAIL: the banner for scripts off hides when scripts run at selftest.js:3 < selftest.js:5`. The first place is the check function `ck`, the second the failed check. An error on the live page shows in the same box as `FAIL: message at file.js:line`.
-- A page opened from disk gets only `Script error.` for an error thrown while a script file loads, because Chrome treats each file on disk as a stranger to the page. Serve the folder (`python3 -m http.server 8000`) to see the full message. GitHub Pages serves all files from one address, so the live page shows it in full.
+- `node tests/rules.test.js`: the rules, old against new. About 13 seconds.
+- `node tests/play.test.js`: a robot with real touches wins all 15 stars at 360, 375 and 430 px and on a short phone with reduced motion. In jobs 1, 2, 3 and the first flush it does only what the ghost hand shows, so there the hand alone must be enough. In job 4 it plays a known plan for each street. It also fails on sideways scroll, a button under 44 px, text under 11 px, a long bubble, an error or a request to the outside. About 15 seconds. `--shots DIR` saves a picture of each step, `--size 375x667` runs one size.
+- Both need Node. The second needs the `playwright` package with Chromium.
 
-## Decision: scripts in files (December 2026)
-The owner dropped the one-file rule, to make the game easier to debug. The scripts are classic files, not ES modules, because the gate and the self-test replace globals, which modules do not allow. There is no package and no build step.
+## Good to know
 
-## Rule
-No real customer data in this repo: no network geometry, figures, names or IDs. Every number shown is pretend and labelled that way.
+- Nothing loads from outside. The two pictures beside the page are only for the tab and for shared links.
+- Stars and plans are kept on the phone (`localStorage`). "Play again from the start" clears them.
+- Reduced motion: no flash, no shake, no camera ride, no sparks. The water still moves, because it is the answer to the touch.
+- The picture is drawn at up to twice the screen size. A slow phone gets a coarser picture by itself. After 25 quiet seconds the game draws less often, to save the battery.
+- With scripts off the page tells the story in words. The first version also had pictures there.
+- A phone held sideways gets the words "Turn your phone upright to play."
+- Without WebGL the game does not run, and the page says so.
+- After a change in `src/`, format it with `prettier --print-width 130 --single-quote --arrow-parens avoid --trailing-comma none`, so that each statement keeps its own line.
 
-## State
-- Built: `dads-job.html` and the scripts in `js/`, about 173 KB in all. It has the five jobs, the 15 stars, the finish, the sound, the scripts-off picture story and the self-test. The old 25 KB target no longer applies.
-- Checked in headless Chromium: the self-test says `PASS` at 360x640, 375x740, 430x932, 540x720, 600x900, 768x1024, 844x390 and 1280x800. A test robot played the five jobs and the finish with real taps at 375 px wide and won all 15 stars. With scripts off the page shows its pictures and the four captions. These checks are in `tests/`: `node tests/gate.js` runs the robot child and the phone checks (about 7 minutes), and `node tests/sizes.js` runs `#test` at 8 screen sizes. Both need Node and the `playwright` package with Chromium.
-- Hosted: GitHub Pages serves the `main` branch from the root of this repository, so a push to `main` changes the live game. The game is at `https://<account>.github.io/kid-sewer-game/dads-job.html`. The site is public, also while the repository is private, and it serves every file on `main`, this handover too. On the first day of hosting, the self-test said `PASS` at 8 screen sizes from the live address in headless Chromium.
-- Left: No child has played it yet. The owner heard the sound work on an Android phone. Nobody has checked Safari. Open `dads-job.html#test` on a real iPhone to run the phone rules there.
-- Caution: preview panes show a static copy, so run `#test` in a real browser too.
-- Known limits: the page is checked on screens 640, 740 and 932 px high. On a shorter screen, for example 375x553, the button to press can be cut off or below the edge of the screen in jobs 1 and 3. The child must scroll to it. In job 2 level 3 the page scrolls to the Test button by itself when the level opens from the Next button of the bar. A child who comes back to the level must scroll.
-- Known limits: a phone held sideways has no layout of its own. The self-test passes at 844x390, but nobody looked at the pictures there.
-- Known limits: iOS 14.4 and older do not support `gap` in a flex row, so the buttons of a row touch each other there. No such phone has run the page.
-- Known limits: a double tap on Next job can skip a job. Only the storm buttons and the finish lines ignore the second tap of a double tap. Safari has not run this guard.
-- Known limits: the small parts of the storm picture in job 1 are tap targets under 44 px, and the self-test does not measure them.
-- Known limits: the page loads 10 files. If one script fails to load, the child sees only the picture story and cannot play. Just after a push to `main`, a phone may hold the old HTML with new scripts for up to 10 minutes, because GitHub Pages lets browsers keep files that long. So do not push while a shared link is fresh. If loads fail in practice, merge the scripts into fewer files.
-- Known limits: no real phone has checked that a pull down at the top of the page no longer reloads it.
+## Not checked yet
+
+- No child has played it. Three helpers that saw only screenshots each played it like a child to the end.
+- No real phone has run it. All checks ran in headless Chromium. Look at speed, warmth and battery on a phone, and at Safari on an iPhone.
+- Nobody has heard the sounds. Their levels were measured, and nothing clips.

@@ -1,22 +1,17 @@
 # What my dad does
 
-A phone browser game for kids (about 7 to 12). It shows what a sewer modeller does. `main` is live on GitHub Pages, so every push to `main` changes the live game.
+A phone browser game for kids (about 7 to 12). It shows what a sewer modeller does. Read `HANDOVER.md` for the idea, the rules and the design. `main` is live on GitHub Pages, so every push to `main` changes the live game.
 
 ## Files
-- `dads-job.html`: markup, CSS and the scripts-off pictures (between `<!--bake:NAME-->` markers).
-- `js/`: plain ES5 scripts, one per part: `core`, `frame`, `job1-storm`, `job2-build`, `job34-street`, `job5-town`, `finish`, `selftest`, `boot`.
-- `tests/`: `sizes.js` and `gate.js`. `gate.js` has about 3000 lines. Do not read it whole. Grep it or read one check.
-- `tools/`: `bake.js` and `jscheck.js`.
-- `icon.png` and `og.png`: tab icon and link preview picture.
+- `src/`: the game, plain scripts that share one global scope. `src/rules.js` holds the rules, `src/words.js` the words, `src/gl.js` the water, one `jobN.js` for each scene.
+- `dads-job.html`: the built game, one file. Do not edit it. Run `node build.js` after a change in `src/` and commit both.
+- `tests/old/`: the rules of the first version, unchanged. They are the reference for the rules test.
 
 ## Checks
-- `node tests/sizes.js`: self-test at 8 screen sizes, about 30 seconds.
-- `node tests/gate.js`: robot child and phone checks, about 7 minutes. Use `--only H` for one check.
-- `node tools/jscheck.js names`: no global name declared in two files.
-- `dads-job.html#test` in a browser: shows `PASS` or `FAIL: reason at file.js:line`.
-- After you change a drawing or the level data it draws, run `node tools/bake.js` and commit `dads-job.html`.
+- `node tests/rules.test.js`: new rules against old rules, about 13 seconds.
+- `node tests/play.test.js`: a robot plays all 15 stars at four phone sizes and checks the phone rules, about 15 seconds.
 
 ## Rules
-- Phone rules from the owner: no sideways scroll at 360, 375 and 430 px, tap targets at least 44 px, drawing text at least 11 px, touch only.
+- Phone rules from the owner: no sideways scroll at 360, 375 and 430 px, tap targets at least 44 px, text at least 11 px, touch only, reduced motion respected.
+- Nothing loads from outside: no libraries, fonts or pictures. Drawings and sounds are made in code.
 - No real customer data: no network geometry, figures, names or IDs. Every number is pretend.
-- Read `HANDOVER.md` for the story, the design and the known limits.

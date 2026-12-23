@@ -1,12 +1,12 @@
 # What my dad does
 
-A small browser game for kids, about 7 to 12 years old. It shows what a sewer modeller does. The child makes a storm, builds a computer copy of the pipes, tests it, picks a fix and flushes a toilet in a whole town. It is made for phones.
+A small browser game for kids, about 7 to 12 years old. It shows what a sewer modeller does. The child squeezes a cloud, sees where the water goes, draws a copy of the pipes out of light, tests storms on it, picks a fix and flushes a duck through a whole town. It is made for phones.
 
 Play it: https://dfmore.github.io/kid-sewer-game/dads-job.html
 
 All numbers in the game are pretend. The game holds no real network data.
 
-To run the self-test, open `dads-job.html#test` in a browser. It says `PASS` or `FAIL`. The tests in `tests/` need Node and the `playwright` package with Chromium: run `node tests/sizes.js`.
+Open `dads-job.html` in a browser to play it from disk. The game is built from `src/` with `node build.js`. The tests need Node and the `playwright` package with Chromium: run `node tests/rules.test.js` and `node tests/play.test.js`.
 
 See `HANDOVER.md` for how the game is built.
 
